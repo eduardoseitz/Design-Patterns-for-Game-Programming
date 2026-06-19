@@ -1,41 +1,65 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class PursueState : State
+namespace PatternStateMachines
 {
-    // Constructor method.
-    public PursueState(GameObject _npc, NavMeshAgent _agent, Animator _anim, Transform _player) : base(_npc, _agent, _anim, _player)
+    public class PursueNpcState : NpcState
     {
-        name = STATE.PURSUE;
-        agent.speed = 5;
-        agent.isStopped = false;
-    }
+        #region Declarations
 
-    public override void Enter()
-    {
-        anim.SetTrigger("isRunning");
-        base.Enter();
-    }
+        private float runSpeed = 5f;
 
-    public override void Update()
-    {
-        agent.SetDestination(player.position);
-        if (agent.hasPath && CanAttackPlayer())
+        #endregion
+
+        #region NpcState Methods
+
+        /// <summary>
+        /// Constructor method for the NpcState class.
+        /// </summary>
+        public PursueNpcState(GameObject npc, NavMeshAgent agent, Animator anim, Transform player) : base(npc, agent, anim, player)
         {
-            nextState = new AttackState(npc, agent, anim, player);
-            stage = EVENT.EXIT;
+            name = NPC_STATE_TYPE.PURSUE;
+            this.agent.speed = runSpeed;
+            this.agent.isStopped = false;
         }
-        else if (!CanSeePlayer())
-        {
-            nextState = new PatrolState(npc, agent, anim, player);
-            stage = EVENT.EXIT;
-        }
-    }
 
-    public override void Exit()
-    {
-        // Reset animation.
-        anim.ResetTrigger("isRunning");
-        base.Exit();
+        /// <summary>
+        /// Enter stage method goes to the next state.
+        /// </summary>
+        protected override void Enter()
+        {
+            anim.SetTrigger("isRunning");
+            base.Enter();
+        }
+
+        /// <summary>
+        /// Stays in update state until needed.
+        /// </summary>
+        protected override void Update()
+        {
+            agent.SetDestination(player.position);
+            if (agent.hasPath && CanAttackPlayer())
+            {
+                NextNpcState = new AttackNpcState(npc, agent, anim, player);
+                stage = NPC_EVENT_TYPE.EXIT;
+            }
+            else if (!CanSeePlayer())
+            {
+                NextNpcState = new PatrolNpcState(npc, agent, anim, player);
+                stage = NPC_EVENT_TYPE.EXIT;
+            }
+        }
+
+        /// <summary>
+        /// Exit state when done.
+        /// </summary>
+        protected override void Exit()
+        {
+            // Reset animation.
+            anim.ResetTrigger("isRunning");
+            base.Exit();
+        }
+
+        #endregion
     }
 }

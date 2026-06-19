@@ -1,53 +1,72 @@
 ﻿using UnityEngine;
 using UnityEngine.AI;
 
-public class AttackState : State
+namespace PatternStateMachines
 {
-    private float rotationSpeed = 2f;
-    private AudioSource shoot;
-    
-    // Constructor method.
-    public AttackState(GameObject _npc, NavMeshAgent _agent, Animator _anim, Transform _player) : base(_npc, _agent, _anim, _player)
+    public class AttackNpcState : NpcState
     {
-        name = STATE.ATTACK;
-        shoot = npc.GetComponent<AudioSource>();
-    }
+        #region Declarations
 
-    public override void Enter()
-    {
-        anim.SetTrigger("isShooting");
-        agent.isStopped = true;
-        shoot.Play();
-        base.Enter();
-    }
+        private float rotationSpeed = 2f;
+        private AudioSource shoot;
 
-    public override void Update()
-    {
-        // Calculate if near the player.
-        Vector3 direction = player.transform.position - npc.transform.position;
-        
-        // Calculate if player in line of sight.
-        float angle = Vector3.Angle(direction, npc.transform.forward);
-        
-        // Make sure npc doesn't tilt.
-        direction.y = 0;
-        
-        // Make npc face player.
-        npc.transform.rotation = Quaternion.Slerp(npc.transform.rotation, Quaternion.LookRotation(direction), rotationSpeed * Time.deltaTime);
+        #endregion
 
-        // Go to idle if can't see the player anymore.
-        if (!CanAttackPlayer())
+        #region NpcState Methods
+
+        /// <summary>
+        /// Constructor method for the NpcState class.
+        /// </summary>
+        public AttackNpcState(GameObject npc, NavMeshAgent agent, Animator anim, Transform player) : base(npc, agent, anim, player)
         {
-            nextState = new IdleState(npc, agent, anim, player);
-            stage = EVENT.EXIT;
+            name = NPC_STATE_TYPE.ATTACK;
+            shoot = npc.GetComponent<AudioSource>();
         }
-    }
 
-    public override void Exit()
-    {
-        // Reset animation.
-        anim.ResetTrigger("isShooting");
-        shoot.Stop();
-        base.Exit();
+        /// <summary>
+        /// Enter stage method goes to the next state.
+        /// </summary>
+        protected override void Enter()
+        {
+            anim.SetTrigger("isShooting");
+            agent.isStopped = true;
+            shoot.Play();
+            base.Enter();
+        }
+
+        /// <summary>
+        /// Stays in update state until needed.
+        /// </summary>
+        protected override void Update()
+        {
+            // Calculate if near the player.
+            Vector3 direction = player.transform.position - npc.transform.position;
+
+            // Make sure npc doesn't tilt.
+            direction.y = 0;
+
+            // Make npc face player.
+            npc.transform.rotation = Quaternion.Slerp(npc.transform.rotation, Quaternion.LookRotation(direction), rotationSpeed * Time.deltaTime);
+
+            // Go to idle if can't see the player anymore.
+            if (!CanAttackPlayer())
+            {
+                NextNpcState = new IdleNpcState(npc, agent, anim, player);
+                stage = NPC_EVENT_TYPE.EXIT;
+            }
+        }
+
+        /// <summary>
+        /// Exit state when done.
+        /// </summary>
+        protected override void Exit()
+        {
+            // Reset animation.
+            anim.ResetTrigger("isShooting");
+            shoot.Stop();
+            base.Exit();
+        }
+
+        #endregion
     }
 }

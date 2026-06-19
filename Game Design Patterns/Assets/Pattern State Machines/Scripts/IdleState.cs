@@ -1,42 +1,58 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class IdleState : State
+namespace PatternStateMachines
 {
-   private float patrolStateChance = 10f;
-   
-   // Constructor method.
-   public IdleState(GameObject _npc, NavMeshAgent _agent, Animator _anim, Transform _player) : base(_npc, _agent, _anim, _player)
-   {
-      name = STATE.IDLE;
-   }
+    public class IdleNpcState : NpcState
+    {
+        #region NpcState Methods
 
-   public override void Enter()
-   {
-      anim.SetTrigger("isIdle");
-      base.Enter();
-   }
+        /// <summary>
+        /// Constructor method for the NpcState class.
+        /// </summary>
+        public IdleNpcState(GameObject npc, NavMeshAgent agent, Animator anim, Transform player) : base(npc, agent, anim, player)
+        {
+            name = NPC_STATE_TYPE.IDLE;
+        }
+        
+        /// <summary>
+        /// Enter stage method goes to the next state.
+        /// </summary>
+        protected override void Enter()
+        {
+            anim.SetTrigger("isIdle");
+            base.Enter();
+        }
 
-   public override void Update()
-   {
-      // Pursue player if can see them.
-      if (CanSeePlayer())
-      {
-         nextState = new PursueState(npc, agent, anim, player);
-         stage = EVENT.EXIT;
-      }
-      // Randomly break from update animation.
-      else if (Random.Range(0, 100) < patrolStateChance)
-      {
-         nextState = new PatrolState(npc, agent, anim, player);
-         stage = EVENT.EXIT;
-      }
-   }
+        /// <summary>
+        /// Stays in update state until needed.
+        /// </summary>
+        protected override void Update()
+        {
+            // Pursue player if can see them.
+            if (CanSeePlayer())
+            {
+                NextNpcState = new PursueNpcState(npc, agent, anim, player);
+                stage = NPC_EVENT_TYPE.EXIT;
+            }
+            // Randomly break from update animation.
+            else if (Random.Range(0, 1000) < PATROL_STATE_CHANCE)
+            {
+                NextNpcState = new PatrolNpcState(npc, agent, anim, player);
+                stage = NPC_EVENT_TYPE.EXIT;
+            }
+        }
 
-   public override void Exit()
-   {
-      // Reset animation.
-      anim.ResetTrigger("isIdle");
-      base.Exit();
-   }
+        /// <summary>
+        /// Exit state when done.
+        /// </summary>
+        protected override void Exit()
+        {
+            // Reset animation.
+            anim.ResetTrigger("isIdle");
+            base.Exit();
+        }
+    }
+
+    #endregion
 }
