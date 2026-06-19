@@ -330,7 +330,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 587.19995
+    y: 534.39996
     width: 1000.5999
     height: 230.79999
   m_SerializedDataModeController:
@@ -987,7 +987,7 @@ MonoBehaviour:
   m_Rotation:
     m_Target: {x: -0.15557812, y: -0.5848578, z: 0.11552105, w: -0.7876557}
     speed: 2
-    m_Value: {x: -0.15557736, y: -0.58485496, z: 0.115520485, w: -0.78765184}
+    m_Value: {x: 0.15557812, y: 0.5848578, z: -0.11552104, w: 0.7876557}
   m_Size:
     m_Target: 4.204712
     speed: 2
@@ -1136,7 +1136,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 76.799995
+    y: 24
     width: 1000.5999
     height: 484.39996
   m_SerializedDataModeController:
@@ -1238,8 +1238,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Project\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1001.5999
-    y: 76.799995
+    x: 1
+    y: 24
     width: 305.99994
     height: 360.39996
   m_SerializedDataModeController:
@@ -1281,7 +1281,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 00b90000
     m_LastClickedID: 47360
-    m_ExpandedIDs: 000000000eb5000010b5000012b5000014b5000016b5000018b500001ab500001cb500001eb5000020b5000022b5000024b5000026b5000028b500002ab500002cb500002eb5000030b5000032b5000034b5000036b5000038b500003ab500003cb500003eb50000
+    m_ExpandedIDs: 0000000022b5000024b5000026b5000028b500002ab500002cb500002eb5000030b5000032b5000034b5000036b5000038b500003ab500003cb500003eb5000040b5000042b5000044b5000046b5000048b500004ab500004cb500004eb5000050b50000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1310,7 +1310,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: ffffffff000000000eb5000010b5000012b5000014b5000016b5000018b500001ab500001cb500001eb5000020b5000022b5000024b5000026b5000028b500002ab500002cb500002eb5000030b5000032b5000034b5000036b5000038b500003ab500003eb50000
+    m_ExpandedIDs: 0000000022b5000024b5000026b5000028b500002ab500002cb500002eb5000030b5000032b5000034b5000036b5000038b500003ab500003cb500003eb5000040b5000042b5000044b5000046b5000048b500004ab500004cb500004eb5000050b50000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1389,8 +1389,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Hierarchy\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1001.5999
-    y: 463.19998
+    x: 1
+    y: 410.39996
     width: 305.99994
     height: 354.8
   m_SerializedDataModeController:
@@ -1455,8 +1455,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1309.6
-    y: 76.799995
+    x: 1310.5999
+    y: 24
     width: 737.3999
     height: 741.19995
   m_SerializedDataModeController:

@@ -27,9 +27,9 @@ public class State
     protected Transform player;
     protected State nextState;
 
-    private float visDist = 10f;
-    private float visAngle = 30f;
-    private float shootDist = 7f;
+    private float visDist = 20f;
+    private float visAngle = 180f;
+    private float shootDist = 10f;
 
     // Constructor method.
     public State(GameObject _npc, NavMeshAgent _agent, Animator _anim, Transform _player)
@@ -75,5 +75,24 @@ public class State
         }
 
         return this;
+    }
+
+    public bool CanSeePlayer()
+    {
+        // Calculate if near the player.
+        Vector3 direction = player.transform.position - npc.transform.position;
+        
+        // Calculate if player in line of sight.
+        float angle = Vector3.Angle(direction, npc.transform.forward);
+
+        return direction.magnitude < visDist && angle < visAngle;
+    }
+
+    public bool CanAttackPlayer()
+    {
+        // Calculate if near the player.
+        Vector3 direction = player.transform.position - npc.transform.position;
+
+        return direction.magnitude < shootDist;
     }
 }
