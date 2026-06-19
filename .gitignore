@@ -75,3 +75,4 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 /Game Design Patterns/Library
 /Game Design Patterns/obj/Debug
+/Game Design Patterns/.idea
