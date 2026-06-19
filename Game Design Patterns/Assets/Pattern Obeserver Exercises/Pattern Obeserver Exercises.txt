@@ -1,0 +1,30 @@
+// Rules
+
+No GetComponent or FindObjectOfType in code
+No script may call a method on another script directly
+All communication between systems must go through events
+Inspector references (drag and drop) are allowed
+
+// 1. Sistema de Vida (Básico)
+Crie um PlayerHealth com um event Action OnPlayerDied. Crie um UIManager que escuta e mostra "Game Over" 
+na tela quando o evento dispara. Adicione um botão que tira vida até chegar a zero.
+
+// 2. Sistema de Score (Básico)
+Crie um ScoreManager com event Action<int> OnScoreChanged. Qualquer objeto que "marcar ponto" dispara o 
+evento passando o novo score. O UI escuta e atualiza o texto automaticamente. Nenhum objeto fala diretamente
+ com o UI.
+
+// 3. Sistema de Day/Night Cycle (Intermediário)
+Crie um TimeManager que cicla entre dia e noite com um timer. Use event Action<bool> OnDayChanged (true = dia
+, false = noite). Faça 3 objetos diferentes reagirem — por exemplo luz muda de cor, um NPC some, e o background 
+muda.
+
+// 4. Sistema de Achievements (Intermediário)
+Crie um AchievementSystem que escuta múltiplos eventos de fontes diferentes — OnPlayerDied, OnScoreChanged, 
+OnEnemyKilled. Quando condições específicas forem atingidas dispara event Action<string> OnAchievementUnlocked 
+com o nome do achievement. UI mostra um popup.
+ 
+// 5. Event Bus Global (Avançado)
+Crie uma classe estática EventBus com múltiplos eventos. Qualquer script no projeto pode publicar ou escutar sem
+ referência direta a nenhum outro script. Implemente pelo menos 3 sistemas se comunicando exclusivamente pelo 
+ EventBus sem nenhuma referência entre eles.
